@@ -30,8 +30,21 @@ endif
 # Inherit device configuration for nabu.
 $(call inherit-product, device/xiaomi/nabu/device.mk)
 
-# crDroid build flag
+# LunarisAOSP flags (GApps, without Files and Photos)
+LUNARIS_MAINTAINER := vizit_fan
+WITH_GMS := true
+TARGET_USE_FILES := false
+TARGET_USE_GPHOTOS := false
+TARGET_OPTIMIZED_DEXOPT := true
 TARGET_ENABLE_BLUR := true
+SURFACE_FLINGER_BOOST := true
+USE_REALITY_ENGINE := true
+USE_ADVANCED_DISPLAY_COLOR := true
+
+# Fallback exclusions if GMS/vendor includes them anyway
+PRODUCT_PACKAGES += \
+    -Photos \
+    -GooglePhotos
 
 PRODUCT_NAME := lineage_$(DEVICE_CODENAME)
 PRODUCT_DEVICE := nabu
