@@ -41,11 +41,6 @@ SURFACE_FLINGER_BOOST := true
 USE_REALITY_ENGINE := true
 USE_ADVANCED_DISPLAY_COLOR := true
 
-# Fallback exclusions if GMS/vendor includes them anyway
-PRODUCT_PACKAGES += \
-    -Photos \
-    -GooglePhotos
-
 PRODUCT_NAME := lineage_$(DEVICE_CODENAME)
 PRODUCT_DEVICE := nabu
 PRODUCT_BRAND := Xiaomi
